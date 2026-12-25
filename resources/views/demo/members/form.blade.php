@@ -17,8 +17,8 @@
                         <x-ui.input label="Phone" name="phone" :value="$member['phone'] ?? ''" placeholder="+251911223344" />
                         <x-ui.input label="Email" name="email" type="email" :value="$member['email'] ?? ''" placeholder="name@equb.test" />
                         <div class="space-y-1.5">
-                            <label for="group" class="block text-sm font-medium text-stone-700">{{ __('Group') }}</label>
-                            <select id="group" name="group" class="block w-full rounded-xl border-stone-300 bg-white px-4 py-3 text-sm shadow-sm focus:border-emerald-600 focus:ring-emerald-600">
+                            <label for="group" class="block text-sm font-medium text-[#334155]">{{ __('Group') }}</label>
+                            <select id="group" name="group" class="block w-full rounded-xl border-[#D7E1DB] bg-white px-4 py-3 text-sm shadow-sm focus:border-[#059669] focus:ring-[#059669]">
                                 @foreach ($groups as $group)
                                     <option value="{{ $group['name'] }}" @selected(($member['group'] ?? '') === $group['name'])>{{ $group['name'] }}</option>
                                 @endforeach
@@ -37,25 +37,25 @@
                     </div>
 
                     <div class="space-y-1.5">
-                        <label for="address" class="block text-sm font-medium text-stone-700">{{ __('Address') }}</label>
-                        <textarea id="address" name="address" rows="3" class="block w-full rounded-xl border-stone-300 bg-white px-4 py-3 text-sm shadow-sm focus:border-emerald-600 focus:ring-emerald-600" placeholder="{{ __('Addis Ababa, Ethiopia') }}">{{ $member['address'] ?? '' }}</textarea>
+                        <label for="address" class="block text-sm font-medium text-[#334155]">{{ __('Address') }}</label>
+                        <textarea id="address" name="address" rows="3" class="block w-full rounded-xl border-[#D7E1DB] bg-white px-4 py-3 text-sm shadow-sm focus:border-[#059669] focus:ring-[#059669]" placeholder="{{ __('Addis Ababa, Ethiopia') }}">{{ $member['address'] ?? '' }}</textarea>
                     </div>
                 </div>
 
                 <div class="space-y-4">
-                    <div class="rounded-2xl border border-stone-200 bg-stone-50 p-4">
-                        <label for="photo" class="block text-sm font-medium text-stone-700">{{ __('Photo') }}</label>
-                        <div class="mt-3 flex h-44 items-center justify-center overflow-hidden rounded-xl border border-dashed border-stone-300 bg-white">
+                    <div class="rounded-2xl border border-[#E6EBE7] bg-[#F7F9F7] p-4">
+                        <label for="photo" class="block text-sm font-medium text-[#334155]">{{ __('Photo') }}</label>
+                        <div class="mt-3 flex h-44 items-center justify-center overflow-hidden rounded-xl border border-dashed border-[#D7E1DB] bg-white">
                             <template x-if="photoUrl">
                                 <img :src="photoUrl" alt="{{ __('Photo preview') }}" class="h-full w-full object-cover">
                             </template>
                             <template x-if="!photoUrl">
-                                <div class="px-4 text-center text-sm text-stone-500">{{ __('Photo preview will appear here.') }}</div>
+                                <div class="px-4 text-center text-sm text-[#64748B]">{{ __('Photo preview will appear here.') }}</div>
                             </template>
                         </div>
-                        <input id="photo" name="photo" type="file" accept="image/*" class="mt-3 block w-full text-sm text-stone-600 file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-700 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-emerald-600"
+                        <input id="photo" name="photo" type="file" accept="image/*" class="mt-3 block w-full text-sm text-[#334155] file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-700 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-emerald-600"
                             @change="const file = $event.target.files[0]; photoName = file ? file.name : ''; photoUrl = file ? URL.createObjectURL(file) : '';">
-                        <p class="mt-2 text-xs text-stone-500" x-text="photoName || @js(__('No photo selected.'))"></p>
+                        <p class="mt-2 text-xs text-[#64748B]" x-text="photoName || @js(__('No photo selected.'))"></p>
                     </div>
                 </div>
             </div>

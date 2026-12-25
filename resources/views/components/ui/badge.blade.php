@@ -7,8 +7,8 @@
         in_array($key, ['PENDING', 'PARTIAL', 'SCHEDULED'], true) => 'bg-amber-100 text-amber-800 ring-amber-200',
         in_array($key, ['LATE'], true) => 'bg-orange-100 text-orange-800 ring-orange-200',
         in_array($key, ['UNPAID', 'REJECTED', 'CANCELLED', 'FAILED'], true) => 'bg-red-100 text-red-800 ring-red-200',
-        in_array($key, ['DRAFT', 'CLOSED', 'INACTIVE'], true) => 'bg-stone-100 text-stone-700 ring-stone-200',
-        default => 'bg-stone-100 text-stone-700 ring-stone-200',
+        in_array($key, ['DRAFT', 'CLOSED', 'INACTIVE'], true) => 'bg-stone-100 text-[#334155] ring-stone-200',
+        default => 'bg-stone-100 text-[#334155] ring-stone-200',
     };
 
     $label = strtoupper($key) === $key ? ucfirst(strtolower($key)) : (string) $status;

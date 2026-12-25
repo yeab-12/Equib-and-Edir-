@@ -23,25 +23,25 @@
             <x-ui.card title="Member details" subtitle="Contact and group information.">
                 <dl class="grid gap-4 sm:grid-cols-2">
                     <div>
-                        <dt class="text-sm text-stone-500">{{ __('Phone') }}</dt>
-                        <dd class="mt-1 font-medium text-stone-900">{{ $member['phone'] }}</dd>
+                        <dt class="text-sm text-[#64748B]">{{ __('Phone') }}</dt>
+                        <dd class="mt-1 font-medium text-[#17211D]">{{ $member['phone'] }}</dd>
                     </div>
                     <div>
-                        <dt class="text-sm text-stone-500">{{ __('Email') }}</dt>
-                        <dd class="mt-1 font-medium text-stone-900">{{ $member['email'] }}</dd>
+                        <dt class="text-sm text-[#64748B]">{{ __('Email') }}</dt>
+                        <dd class="mt-1 font-medium text-[#17211D]">{{ $member['email'] }}</dd>
                     </div>
                     <div>
-                        <dt class="text-sm text-stone-500">{{ __('Joined date') }}</dt>
+                        <dt class="text-sm text-[#64748B]">{{ __('Joined date') }}</dt>
                         <dd class="mt-1"><x-ui.ethiopian-date :date="$member['joined_date']" /></dd>
                     </div>
                     <div>
-                        <dt class="text-sm text-stone-500">{{ __('Guarantor (zemed)') }}</dt>
-                        <dd class="mt-1 font-medium text-stone-900">{{ $member['guarantor'] }}</dd>
-                        <dd class="text-sm text-stone-500">{{ $member['guarantor_phone'] }}</dd>
+                        <dt class="text-sm text-[#64748B]">{{ __('Guarantor (zemed)') }}</dt>
+                        <dd class="mt-1 font-medium text-[#17211D]">{{ $member['guarantor'] }}</dd>
+                        <dd class="text-sm text-[#64748B]">{{ $member['guarantor_phone'] }}</dd>
                     </div>
                     <div class="sm:col-span-2">
-                        <dt class="text-sm text-stone-500">{{ __('Address') }}</dt>
-                        <dd class="mt-1 font-medium text-stone-900">{{ $member['address'] }}</dd>
+                        <dt class="text-sm text-[#64748B]">{{ __('Address') }}</dt>
+                        <dd class="mt-1 font-medium text-[#17211D]">{{ $member['address'] }}</dd>
                     </div>
                 </dl>
             </x-ui.card>
@@ -60,10 +60,10 @@
                 @foreach ($history as $row)
                     <tr>
                         <td class="px-4 py-3"><x-ui.ethiopian-date :date="$row['date']" /></td>
-                        <td class="px-4 py-3 text-stone-600">{{ __($row['type']) }}</td>
+                        <td class="px-4 py-3 text-[#334155]">{{ __($row['type']) }}</td>
                         <td class="px-4 py-3"><x-ui.money :amount="$row['amount']" /></td>
                         <td class="px-4 py-3"><x-ui.badge :status="$row['status']" /></td>
-                        <td class="px-4 py-3 text-stone-600">{{ __($row['note']) }}</td>
+                        <td class="px-4 py-3 text-[#334155]">{{ __($row['note']) }}</td>
                     </tr>
                 @endforeach
             </x-ui.table>

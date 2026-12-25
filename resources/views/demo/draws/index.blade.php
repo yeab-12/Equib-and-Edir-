@@ -93,7 +93,7 @@
                     </p>
 
                     <div class="mt-8 flex w-full max-w-lg flex-col gap-3 sm:flex-row sm:justify-center">
-                        <button type="button" class="inline-flex min-h-12 items-center justify-center rounded-xl bg-amber-400 px-6 text-base font-bold text-emerald-950 hover:bg-amber-300 disabled:opacity-50"
+                        <button type="button" class="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#F5B91B] px-6 text-base font-bold text-emerald-950 hover:bg-amber-300 disabled:opacity-50"
                             @click="startDraw()" :disabled="running">
                             <span x-text="revealed ? '{{ __('Draw again') }}' : '{{ __('Start Draw') }}'">{{ __('Start Draw') }}</span>
                         </button>
@@ -120,8 +120,8 @@
                     @foreach($eligible as $member)
                         <li class="flex items-center justify-between gap-3 py-3">
                             <div class="min-w-0">
-                                <p class="truncate text-sm font-semibold text-stone-900">{{ $member['name'] }}</p>
-                                <p class="truncate text-xs text-stone-500">{{ $member['phone'] }}</p>
+                                <p class="truncate text-sm font-semibold text-[#17211D]">{{ $member['name'] }}</p>
+                                <p class="truncate text-xs text-[#64748B]">{{ $member['phone'] }}</p>
                             </div>
                             <x-ui.badge :status="$member['status']" />
                         </li>
@@ -133,8 +133,8 @@
         @if ($isAdmin)
             <div class="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/50 p-4" x-show="confirmOpen" x-cloak>
                 <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl" @click.outside="confirmOpen = false">
-                    <h3 class="text-lg font-bold text-stone-900">{{ __('Confirm winner') }}</h3>
-                    <p class="mt-2 text-sm text-stone-600">{{ __('This is a demo action. Nothing will be saved.') }}</p>
+                    <h3 class="text-lg font-bold text-[#17211D]">{{ __('Confirm winner') }}</h3>
+                    <p class="mt-2 text-sm text-[#334155]">{{ __('This is a demo action. Nothing will be saved.') }}</p>
                     <form method="POST" action="{{ route('demo.draws.confirm') }}" class="mt-4 space-y-4">
                         @csrf
                         <input type="hidden" name="winner" x-bind:value="winner">
@@ -150,13 +150,13 @@
 
             <div class="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/50 p-4" x-show="cancelOpen" x-cloak>
                 <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl" @click.outside="cancelOpen = false">
-                    <h3 class="text-lg font-bold text-stone-900">{{ __('Cancel with reason') }}</h3>
+                    <h3 class="text-lg font-bold text-[#17211D]">{{ __('Cancel with reason') }}</h3>
                     <form method="POST" action="{{ route('demo.draws.cancel') }}" class="mt-4 space-y-4">
                         @csrf
                         <div>
-                            <label class="mb-1.5 block text-sm font-medium text-stone-700" for="cancel-reason">{{ __('Reason') }}</label>
+                            <label class="mb-1.5 block text-sm font-medium text-[#334155]" for="cancel-reason">{{ __('Reason') }}</label>
                             <textarea id="cancel-reason" name="reason" x-model="cancelReason" rows="3" required minlength="5"
-                                class="w-full rounded-xl border-stone-300 text-sm shadow-sm focus:border-emerald-700 focus:ring-emerald-700"
+                                class="w-full rounded-xl border-[#D7E1DB] text-sm shadow-sm focus:border-emerald-700 focus:ring-emerald-700"
                                 placeholder="{{ __('Write the reason for cancelling this draw.') }}"></textarea>
                             @error('reason')
                                 <p class="mt-1 text-xs font-medium text-red-700">{{ $message }}</p>

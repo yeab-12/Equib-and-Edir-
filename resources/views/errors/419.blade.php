@@ -7,8 +7,8 @@
         <x-ui.card>
             <div class="text-center">
                 <p class="text-sm font-semibold uppercase tracking-wide text-amber-700">419</p>
-                <h1 class="mt-2 text-2xl font-bold text-stone-900">{{ __('Page expired') }}</h1>
-                <p class="mt-3 text-sm text-stone-600">{{ __('Please refresh the page and try again.') }}</p>
+                <h1 class="mt-2 text-2xl font-bold text-[#17211D]">{{ __('Page expired') }}</h1>
+                <p class="mt-3 text-sm text-[#334155]">{{ __('Please refresh the page and try again.') }}</p>
                 <div class="mt-6">
                     <x-ui.button href="{{ url()->previous() }}">{{ __('Go back') }}</x-ui.button>
                 </div>

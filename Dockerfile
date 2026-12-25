@@ -24,7 +24,9 @@ COPY . .
 COPY --from=vendor /app/vendor ./vendor
 COPY --from=assets /app/public/build ./public/build
 
-RUN cp .env.demo.example .env \
+COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh \
+    && cp .env.demo.example .env \
     && php artisan key:generate --force \
     && php artisan config:clear \
     && php artisan route:clear \
@@ -33,4 +35,4 @@ RUN cp .env.demo.example .env \
 
 EXPOSE 8080
 
-CMD ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8080"]
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]

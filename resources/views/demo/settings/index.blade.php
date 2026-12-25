@@ -10,31 +10,33 @@
                     <x-ui.input label="Full name" name="name" value="Demo User" />
                     <x-ui.input label="Phone" name="phone" value="+251900000001" />
                     <div class="space-y-1.5">
-                        <label class="block text-sm font-medium text-stone-700">{{ __('Language') }}</label>
-                        <select name="language" class="block min-h-11 w-full rounded-xl border-stone-300 px-4 py-3 text-sm">
+                        <label class="block text-sm font-medium text-[#334155]">{{ __('Language') }}</label>
+                        <select name="language" onchange="if(this.value) window.location.href='{{ url('language') }}/'+this.value" class="block min-h-11 w-full rounded-xl border-[#D7E1DB] px-4 py-3 text-sm">
                             <option value="en" @selected(app()->getLocale()==='en')>English</option>
                             <option value="am" @selected(app()->getLocale()==='am')>አማርኛ</option>
                         </select>
                     </div>
+                    <p class="text-xs text-[#64748B]">{{ __('Choosing a language switches the demo interface immediately.') }}</p>
                     <div class="flex justify-end"><x-ui.button type="submit" variant="primary">{{ __('Save settings') }}</x-ui.button></div>
                 </form>
             </x-ui.card>
 
-            <x-ui.card title="Notifications" subtitle="Choose what you want to receive.">
-                <form method="POST" action="{{ route('demo.settings.update') }}" class="space-y-4">
+            <x-ui.card title="Notifications" subtitle="Choose what you want to receive (demo preview).">
+                <form method="POST" action="{{ route('demo.settings.update') }}" x-data="{ prefs: @js(array_fill_keys(['Payment reminders','Late payment alerts','Draw announcements','Claim updates'], true)) }" class="space-y-4">
                     @csrf
                     @foreach (['Payment reminders','Late payment alerts','Draw announcements','Claim updates'] as $option)
-                        <label class="flex min-h-11 items-center gap-3 rounded-xl border border-stone-200 px-4 py-3 text-sm text-stone-700">
-                            <input type="checkbox" checked class="rounded border-stone-300 text-emerald-700 focus:ring-emerald-600">
+                        <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-[#E6EBE7] px-4 py-3 text-sm text-[#334155] hover:bg-[#F7F9F7]">
+                            <input type="checkbox" x-model="prefs[@js($option)]" class="rounded border-[#D7E1DB] text-[#059669] focus:ring-[#059669]">
                             <span>{{ __($option) }}</span>
                         </label>
                     @endforeach
+                    <p class="text-xs text-[#64748B]">{{ __('Notification preferences are preview-only in this frontend demo and are not saved.') }}</p>
                     <div class="flex justify-end"><x-ui.button type="submit" variant="outline">{{ __('Save notifications') }}</x-ui.button></div>
                 </form>
             </x-ui.card>
         </div>
 
-        <x-ui.card title="SMS provider" subtitle="Connection settings (empty for demo).">
+        <x-ui.card title="SMS provider" subtitle="Connection settings (display-only in this demo; no credentials are stored or sent).">
             <form method="POST" action="{{ route('demo.settings.update') }}" class="grid gap-4 md:grid-cols-2">
                 @csrf
                 <x-ui.input label="Provider name" name="sms_provider" value="" placeholder="e.g. AfroMessage" />
@@ -49,9 +51,9 @@
             <x-ui.table :headers="['Group','Type','Members','Status']">
                 @foreach ($groups as $group)
                     <tr>
-                        <td class="px-4 py-3 font-medium text-stone-900">{{ $group['name'] }}</td>
-                        <td class="px-4 py-3 text-stone-600">{{ __($group['type']) }}</td>
-                        <td class="px-4 py-3 text-stone-600">{{ $group['members'] }}</td>
+                        <td class="px-4 py-3 font-medium text-[#17211D]">{{ $group['name'] }}</td>
+                        <td class="px-4 py-3 text-[#334155]">{{ __($group['type']) }}</td>
+                        <td class="px-4 py-3 text-[#334155]">{{ $group['members'] }}</td>
                         <td class="px-4 py-3"><x-ui.badge :status="$group['status']" /></td>
                     </tr>
                 @endforeach
@@ -63,8 +65,8 @@
                 <x-ui.table :headers="['Group','Plan','Expiry','Status']">
                     @foreach ($subscriptions as $sub)
                         <tr>
-                            <td class="px-4 py-3 font-medium text-stone-900">{{ $sub['group'] }}</td>
-                            <td class="px-4 py-3 text-stone-600">{{ __($sub['plan']) }}</td>
+                            <td class="px-4 py-3 font-medium text-[#17211D]">{{ $sub['group'] }}</td>
+                            <td class="px-4 py-3 text-[#334155]">{{ __($sub['plan']) }}</td>
                             <td class="px-4 py-3"><x-ui.ethiopian-date :date="$sub['expiry']" /></td>
                             <td class="px-4 py-3"><x-ui.badge :status="$sub['status']" /></td>
                         </tr>
@@ -76,9 +78,9 @@
                 <x-ui.table :headers="['Name','Phone','Role','Status']">
                     @foreach ($users as $user)
                         <tr>
-                            <td class="px-4 py-3 font-medium text-stone-900">{{ $user['name'] }}<div class="text-xs font-normal text-stone-500">{{ $user['email'] }}</div></td>
-                            <td class="px-4 py-3 text-stone-600">{{ $user['phone'] }}</td>
-                            <td class="px-4 py-3 text-stone-600">{{ __($user['role']) }}</td>
+                            <td class="px-4 py-3 font-medium text-[#17211D]">{{ $user['name'] }}<div class="text-xs font-normal text-[#64748B]">{{ $user['email'] }}</div></td>
+                            <td class="px-4 py-3 text-[#334155]">{{ $user['phone'] }}</td>
+                            <td class="px-4 py-3 text-[#334155]">{{ __($user['role']) }}</td>
                             <td class="px-4 py-3"><x-ui.badge :status="$user['status']" /></td>
                         </tr>
                     @endforeach

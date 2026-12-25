@@ -10,12 +10,12 @@
         <x-ui.card title="Search and filter" subtitle="Search by name or phone.">
             <div class="grid gap-4 md:grid-cols-3">
                 <div class="space-y-1.5">
-                    <label for="member-search" class="block text-sm font-medium text-stone-700">{{ __('Search') }}</label>
-                    <input id="member-search" type="text" x-model="search" placeholder="{{ __('Name or phone') }}" class="block w-full rounded-xl border-stone-300 bg-white px-4 py-3 text-sm shadow-sm focus:border-emerald-600 focus:ring-emerald-600">
+                    <label for="member-search" class="block text-sm font-medium text-[#334155]">{{ __('Search') }}</label>
+                    <input id="member-search" type="text" x-model="search" placeholder="{{ __('Name or phone') }}" class="block w-full rounded-xl border-[#D7E1DB] bg-white px-4 py-3 text-sm shadow-sm focus:border-[#059669] focus:ring-[#059669]">
                 </div>
                 <div class="space-y-1.5">
-                    <label for="member-group" class="block text-sm font-medium text-stone-700">{{ __('Group') }}</label>
-                    <select id="member-group" x-model="group" class="block w-full rounded-xl border-stone-300 bg-white px-4 py-3 text-sm shadow-sm focus:border-emerald-600 focus:ring-emerald-600">
+                    <label for="member-group" class="block text-sm font-medium text-[#334155]">{{ __('Group') }}</label>
+                    <select id="member-group" x-model="group" class="block w-full rounded-xl border-[#D7E1DB] bg-white px-4 py-3 text-sm shadow-sm focus:border-[#059669] focus:ring-[#059669]">
                         <option value="all">{{ __('All groups') }}</option>
                         @foreach ($groups as $group)
                             <option value="{{ $group['name'] }}">{{ $group['name'] }}</option>
@@ -23,8 +23,8 @@
                     </select>
                 </div>
                 <div class="space-y-1.5">
-                    <label for="member-status" class="block text-sm font-medium text-stone-700">{{ __('Status') }}</label>
-                    <select id="member-status" x-model="status" class="block w-full rounded-xl border-stone-300 bg-white px-4 py-3 text-sm shadow-sm focus:border-emerald-600 focus:ring-emerald-600">
+                    <label for="member-status" class="block text-sm font-medium text-[#334155]">{{ __('Status') }}</label>
+                    <select id="member-status" x-model="status" class="block w-full rounded-xl border-[#D7E1DB] bg-white px-4 py-3 text-sm shadow-sm focus:border-[#059669] focus:ring-[#059669]">
                         <option value="all">{{ __('All statuses') }}</option>
                         <option value="active">{{ __('Active') }}</option>
                         <option value="inactive">{{ __('Inactive') }}</option>
@@ -38,18 +38,18 @@
                 @foreach ($members as $member)
                     <tr x-show="matches(@js($member['name']), @js($member['phone']), @js($member['group']), @js($member['status']))">
                         <td class="px-4 py-3">
-                            <div class="font-medium text-stone-900">{{ $member['name'] }}</div>
-                            <div class="text-xs text-stone-500">{{ __($member['role']) }}</div>
+                            <div class="font-medium text-[#17211D]">{{ $member['name'] }}</div>
+                            <div class="text-xs text-[#64748B]">{{ __($member['role']) }}</div>
                         </td>
-                        <td class="px-4 py-3 text-stone-600">{{ $member['group'] }}</td>
-                        <td class="px-4 py-3 text-stone-600">{{ $member['phone'] }}</td>
-                        <td class="px-4 py-3 text-stone-600">{{ $member['slots'] }}</td>
+                        <td class="px-4 py-3 text-[#334155]">{{ $member['group'] }}</td>
+                        <td class="px-4 py-3 text-[#334155]">{{ $member['phone'] }}</td>
+                        <td class="px-4 py-3 text-[#334155]">{{ $member['slots'] }}</td>
                         <td class="px-4 py-3"><x-ui.money :amount="$member['balance']" /></td>
                         <td class="px-4 py-3"><x-ui.badge :status="$member['status']" /></td>
                         <td class="px-4 py-3">
                             <div class="flex flex-wrap gap-2">
-                                <a href="{{ route('demo.members.show', $member['id']) }}" class="text-sm font-semibold text-emerald-700 hover:text-emerald-600">{{ __('View') }}</a>
-                                <a href="{{ route('demo.members.edit', $member['id']) }}" class="text-sm font-semibold text-stone-600 hover:text-stone-800">{{ __('Edit') }}</a>
+                                <a href="{{ route('demo.members.show', $member['id']) }}" class="text-sm font-semibold text-[#059669] hover:text-[#064E3B]">{{ __('View') }}</a>
+                                <a href="{{ route('demo.members.edit', $member['id']) }}" class="text-sm font-semibold text-[#334155] hover:text-stone-800">{{ __('Edit') }}</a>
                             </div>
                         </td>
                     </tr>

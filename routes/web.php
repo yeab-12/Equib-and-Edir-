@@ -30,6 +30,13 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('/health', function () {
+    return response()->json([
+        'status' => 'ok',
+        'demo' => (bool) config('app.demo'),
+    ]);
+})->name('health');
+
 Route::get('/language/{locale}', LanguageController::class)->name('language.switch');
 Route::get('/demo/role/{role}', DemoRoleController::class)->name('demo.role.switch');
 Route::get('/ui-kit', UiKitController::class)->name('ui-kit');

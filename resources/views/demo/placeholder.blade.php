@@ -7,7 +7,7 @@
 
     <div class="grid gap-6">
         <x-ui.card :title="$pageTitle" :subtitle="__('This screen uses the shared layout and demo data.')">
-            <p class="text-sm text-stone-600">
+            <p class="text-sm text-[#334155]">
                 {{ __('This page uses the new layout, demo role switcher, and shared components.') }}
             </p>
         </x-ui.card>

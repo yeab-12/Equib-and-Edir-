@@ -10,8 +10,8 @@
 @endphp
 
 <div {{ $attributes->merge(['class' => 'text-sm']) }}>
-    <div class="font-medium text-stone-800">{{ $date }}</div>
+    <div class="font-medium text-[#17211D]">{{ $date }}</div>
     @if ($ethiopian)
-        <div class="text-xs text-stone-500">{{ $ethiopian }}</div>
+        <div class="text-xs text-[#64748B]">{{ $ethiopian }}</div>
     @endif
 </div>

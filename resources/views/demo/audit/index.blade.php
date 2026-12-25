@@ -6,8 +6,8 @@
         <x-ui.card title="Filter" subtitle="Filter audit records.">
             <div class="grid gap-4 md:grid-cols-2">
                 <div class="space-y-1.5">
-                    <label class="block text-sm font-medium text-stone-700">{{ __('User') }}</label>
-                    <select x-model="user" class="block min-h-11 w-full rounded-xl border-stone-300 px-4 py-3 text-sm">
+                    <label class="block text-sm font-medium text-[#334155]">{{ __('User') }}</label>
+                    <select x-model="user" class="block min-h-11 w-full rounded-xl border-[#D7E1DB] px-4 py-3 text-sm">
                         <option value="all">{{ __('All users') }}</option>
                         @foreach (collect($logs)->pluck('user')->unique() as $user)
                             <option value="{{ $user }}">{{ $user }}</option>
@@ -15,8 +15,8 @@
                     </select>
                 </div>
                 <div class="space-y-1.5">
-                    <label class="block text-sm font-medium text-stone-700">{{ __('Action') }}</label>
-                    <select x-model="action" class="block min-h-11 w-full rounded-xl border-stone-300 px-4 py-3 text-sm">
+                    <label class="block text-sm font-medium text-[#334155]">{{ __('Action') }}</label>
+                    <select x-model="action" class="block min-h-11 w-full rounded-xl border-[#D7E1DB] px-4 py-3 text-sm">
                         <option value="all">{{ __('All actions') }}</option>
                         <option value="payment">{{ __('Payment') }}</option>
                         <option value="claim">{{ __('Claim') }}</option>
@@ -30,11 +30,11 @@
             <x-ui.table :headers="['Date','User','Action','Old value','New value']">
                 @foreach ($logs as $log)
                     <tr x-show="matches(@js($log['user']), @js($log['action']))">
-                        <td class="px-4 py-3 text-stone-600">{{ $log['date'] }}</td>
-                        <td class="px-4 py-3 font-medium text-stone-900">{{ $log['user'] }}</td>
-                        <td class="px-4 py-3 text-stone-600">{{ __($log['action']) }}</td>
-                        <td class="px-4 py-3 text-stone-600">{{ $log['old'] }}</td>
-                        <td class="px-4 py-3 text-stone-600">{{ $log['new'] }}</td>
+                        <td class="px-4 py-3 text-[#334155]">{{ $log['date'] }}</td>
+                        <td class="px-4 py-3 font-medium text-[#17211D]">{{ $log['user'] }}</td>
+                        <td class="px-4 py-3 text-[#334155]">{{ __($log['action']) }}</td>
+                        <td class="px-4 py-3 text-[#334155]">{{ $log['old'] }}</td>
+                        <td class="px-4 py-3 text-[#334155]">{{ $log['new'] }}</td>
                     </tr>
                 @endforeach
             </x-ui.table>

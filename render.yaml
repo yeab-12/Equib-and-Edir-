@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: equb-idir-manager-demo
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    envVars:
+      - key: APP_NAME
+        value: "Equb & Idir Manager"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_DEMO
+        value: true
+      - key: APP_LOCALE
+        value: en
+      - key: SESSION_DRIVER
+        value: file
+      - key: CACHE_STORE
+        value: file
+      - key: APP_KEY
+        generateValue: true

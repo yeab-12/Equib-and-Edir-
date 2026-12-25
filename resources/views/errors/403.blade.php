@@ -12,9 +12,9 @@
                     </svg>
                 </div>
                 <p class="mt-4 text-sm font-semibold uppercase tracking-wide text-amber-700">403</p>
-                <h1 class="mt-2 text-2xl font-bold text-stone-900">{{ __('Access denied') }}</h1>
-                <p class="mt-3 text-sm text-stone-600">{{ __('You do not have access to this page.') }}</p>
-                <p class="mt-1 text-sm text-stone-500">{{ __('If you are using the demo, switch to an admin role to see this page.') }}</p>
+                <h1 class="mt-2 text-2xl font-bold text-[#17211D]">{{ __('Access denied') }}</h1>
+                <p class="mt-3 text-sm text-[#334155]">{{ __('You do not have access to this page.') }}</p>
+                <p class="mt-1 text-sm text-[#64748B]">{{ __('If you are using the demo, switch to an admin role to see this page.') }}</p>
                 <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
                     <x-ui.button href="{{ route('demo.dashboard') }}">{{ __('Go to dashboard') }}</x-ui.button>
                     <x-ui.button href="{{ url('/') }}" variant="secondary">{{ __('Home') }}</x-ui.button>

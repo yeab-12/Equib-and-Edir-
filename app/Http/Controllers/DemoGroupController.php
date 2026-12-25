@@ -46,7 +46,9 @@ class DemoGroupController extends Controller
             'group' => $groupData,
             'groupMembers' => DemoData::groupMembers($groupData['id']),
             'rounds' => DemoData::groupRounds($groupData['id']),
-            'contributions' => DemoData::contributions(),
+            'contributions' => DemoData::filterByGroup(DemoData::contributions(), $groupData['name']),
+            'draws' => DemoData::filterByGroup(DemoData::draws(), $groupData['name']),
+            'penalties' => DemoData::filterByGroup(DemoData::penalties(), $groupData['name']),
         ]);
     }
 

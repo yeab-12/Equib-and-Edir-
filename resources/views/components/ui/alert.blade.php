@@ -2,15 +2,15 @@
 
 @php
     $styles = [
-        'success' => 'border-emerald-200 bg-emerald-50 text-emerald-800',
-        'warning' => 'border-amber-200 bg-amber-50 text-amber-800',
-        'error' => 'border-red-200 bg-red-50 text-red-800',
-        'info' => 'border-stone-200 bg-stone-50 text-stone-700',
+        'success' => 'border-emerald-200 bg-emerald-50 text-emerald-900',
+        'warning' => 'border-amber-200 bg-amber-50 text-amber-900',
+        'error' => 'border-red-200 bg-red-50 text-red-900',
+        'info' => 'border-[#E6EBE7] bg-[#F7F9F7] text-[#17211D]',
     ];
     $style = $styles[$type] ?? $styles['info'];
 @endphp
 
-<div {{ $attributes->merge(['class' => 'rounded-2xl border px-4 py-3 text-sm '.$style]) }} role="status">
+<div {{ $attributes->merge(['class' => 'rounded-2xl border px-4 py-3 text-sm shadow-sm '.$style]) }}>
     @if ($title)
         <div class="font-semibold">{{ __($title) }}</div>
     @endif

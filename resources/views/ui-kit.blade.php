@@ -50,12 +50,12 @@
 
         <x-ui.card title="Money and Ethiopian date" subtitle="Show both calendar systems clearly.">
             <div class="grid gap-4 sm:grid-cols-2">
-                <div class="rounded-xl bg-stone-50 p-4">
-                    <div class="text-sm text-stone-500">{{ __('Amount') }}</div>
+                <div class="rounded-xl bg-[#F7F9F7] p-4">
+                    <div class="text-sm text-[#64748B]">{{ __('Amount') }}</div>
                     <div class="mt-1 text-lg"><x-ui.money amount="1,500.00 ETB" /></div>
                 </div>
-                <div class="rounded-xl bg-stone-50 p-4">
-                    <div class="text-sm text-stone-500">{{ __('Date') }}</div>
+                <div class="rounded-xl bg-[#F7F9F7] p-4">
+                    <div class="text-sm text-[#64748B]">{{ __('Date') }}</div>
                     <div class="mt-1">
                         <x-ui.ethiopian-date date="2026-12-19" />
                     </div>
@@ -67,8 +67,8 @@
             <x-ui.table :headers="['Member', 'Group', 'Amount', 'Status', 'Date']">
                 @foreach ($contributions as $row)
                     <tr>
-                        <td class="px-4 py-3 font-medium text-stone-900">{{ $row['member'] }}</td>
-                        <td class="px-4 py-3 text-stone-600">{{ $row['group'] }}</td>
+                        <td class="px-4 py-3 font-medium text-[#17211D]">{{ $row['member'] }}</td>
+                        <td class="px-4 py-3 text-[#334155]">{{ $row['group'] }}</td>
                         <td class="px-4 py-3"><x-ui.money :amount="$row['amount']" /></td>
                         <td class="px-4 py-3"><x-ui.badge :status="$row['status']" /></td>
                         <td class="px-4 py-3"><x-ui.ethiopian-date :date="$row['due_date']" /></td>
