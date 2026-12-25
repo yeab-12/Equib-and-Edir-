@@ -32,4 +32,4 @@ php artisan route:clear >/dev/null 2>&1 || true
 php artisan view:clear >/dev/null 2>&1 || true
 chmod -R 775 storage bootstrap/cache
 
-exec php artisan serve --host=0.0.0.0 --port="$PORT" --workers=4
+exec php artisan serve --host=0.0.0.0 --port="$PORT"
